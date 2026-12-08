@@ -1,13 +1,32 @@
 "use strict";
+const btn = document.getElementById("run-btn")
+const container = document.getElementById("game-container")
+const scoreDisplay = document.getElementById("score")
+let clicks = 0;
+const WinAt = 3;
 
-let form = document.getElementById("contact-form");
-let result = document.getElementById("result");
-form.addEventListener("submit", function(event){
-    event.preventDefault();
+function moveButton() {
+    const maxX = container.clientWidth - btn.offsetWidth;
+    const maxY = container.clientHeight - btn.offsetHeight;
 
-    let name = document.getElementById("name").value;
-    let email = document.getElementById("email").value;
-    let message = document.getElementById("message").value;
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
 
-    result.textContent = "Dziękujemy, " + name + "! Wiadomość wysłana z adresu, " + email + ".";
+    btn.style.position = "absolute";
+    btn.style.left = randomX + "px";
+    btn.style.top = randomY + "px";
+}
+
+btn.addEventListener("mouseover", moveButton);
+
+btn.addEventListener("click", function(){
+    clicks = clicks + 1;
+    scoreDisplay.textContent = "Kliknięcia: " + clicks;
+    
+    if (clicks >= WinAt) {
+        btn.removeEventListener("mouseover", moveButton)
+        btn.textContent = "Brawo!"
+    }
+
+
 });
